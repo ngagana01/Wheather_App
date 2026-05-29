@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCheck – Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>SkyCheck</h1>
+      <p>Real-time weather, anywhere on Earth</p>
+    </header>
+
+    
+    <div class="search-bar">
+      <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off" />
+      <button id="searchBtn" onclick="fetchWeather()">Search</button>
+    </div>
+
+    
+    <div id="loadingEl" class="hidden">
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    
+    <div id="errorEl" class="error-box hidden"></div>
+
+    
+    <div id="weatherCard" class="weather-card hidden">
+
+      <div class="city-row">
+        <span class="city-name" id="cityName"></span>
+        <span class="country" id="countryCode"></span>
+      </div>
+      <div class="date-time" id="dateTime"></div>
+
+      <div class="temp-row">
+        <div class="weather-icon" id="weatherIcon"></div>
+        <div>
+          <div class="temperature" id="temperature"></div>
+          <div class="feels-like" id="feelsLike"></div>
+        </div>
+      </div>
+      <div class="condition" id="condition"></div>
+
+      
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Humidity</div>
+          <div class="stat-value" id="humidity">–<span class="stat-unit">%</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Wind Speed</div>
+          <div class="stat-value" id="windSpeed">–<span class="stat-unit">km/h</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Visibility</div>
+          <div class="stat-value" id="visibility">–<span class="stat-unit">km</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Pressure</div>
+          <div class="stat-value" id="pressure">–<span class="stat-unit">hPa</span></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      
+      <div class="forecast-title">5-Day Forecast</div>
+      <div class="forecast-grid" id="forecastGrid"></div>
+
+    </div>
+
+    
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
